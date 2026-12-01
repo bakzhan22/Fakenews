@@ -1,12 +1,12 @@
-# KazFactCheck — LLM-advisor pipeline
+# DÄLEL / KazRuClaim — LLM-advisor pipeline
 
 Code accompanying the paper
 
-> **KazFactCheck: Benchmarking Evidence-Based Claim Verification in Kazakh and Russian Beyond Style and Source Shortcuts** (submitted to *Big Data and Cognitive Computing*, 2026).
+> **DÄLEL: Passage-Level Claim Verification with Testable Explanations for Bilingual Fact-Checking in Kazakhstan** (submitted to *Big Data and Cognitive Computing*, 2026).
 
-This repository contains the **LLM-advisor pipeline** of the paper (Section 3.6, Appendices G and H): generation of three rationales for a claim with an open instruction-tuned LLM (Qwen3.8-27B via Ollama), hybrid retrieval over a local ChromaDB evidence base, and the advisor classifier (multilingual-e5-large with bidirectional cross-attention over the claim and the three rationales). The same code was used for the preliminary cross-attention experiment on the Russian-language "genre" corpus (Section 5.3, Appendix H).
+This repository contains the **LLM-advisor pipeline** of the paper (Section 3.6, Appendices G and H): generation of three rationales for a claim with an open instruction-tuned LLM (Qwen3.8-27B via Ollama), hybrid retrieval over a local ChromaDB evidence base, and the advisor classifier (multilingual-e5-large with bidirectional cross-attention over the claim and the three rationales). The same code was used for the control experiment on the Russian-language "genre" corpus (Section 3.2, Appendix H).
 
-The remaining parts of the reproducibility package — the KazFactCheck v1 manifest (claim identifiers, labels, groups and the temporal split), the cleaned fact-checker justifications and retrieved snippets with the full search log, the DÄLEL passage-level verifier and its aggregation variants, the stress tests and faithfulness scripts, and the predictions of every run — will be deposited on Zenodo upon acceptance of the paper. The DOI will be added here.
+The remaining parts of the reproducibility package — the KazRuClaim v1 manifest (claim identifiers, labels, groups and the temporal split), the cleaned fact-checker justifications and retrieved snippets with the full search log, the DÄLEL passage-level verifier and its aggregation variants, the stress tests and faithfulness scripts, and the predictions of every run — will be deposited on Zenodo upon acceptance of the paper. The DOI will be added here.
 
 ## Task
 
@@ -118,14 +118,14 @@ claim,evidence_explanation,commonsense_explanation,textual_explanation,label
 
 ## Results reported in the paper
 
-On the held-out test set of the Kazakh dataset with multi-level annotation (538 texts) the advisor reaches Macro F1 0.822 (95% CI [0.782; 0.860]) and 0.803 on its KazFactCheck part; on the Russian-language "genre" corpus it reaches 0.974 — see Appendix H (Tables A10–A11, Figure A2) for the protocol, confidence intervals and error analysis. Prompts and the pinned model revision are those used in the paper.
+On the held-out test set of the Kazakh dataset with multi-level annotation (538 texts) the advisor reaches Macro F1 0.822 (95% CI [0.782; 0.860]) and 0.803 on its KazRuClaim part; on the Russian-language "genre" corpus it reaches 0.974 — see Appendix H (Tables A10–A11, Figure A1) for the protocol, confidence intervals and error analysis. Prompts and the pinned model revision are those used in the paper.
 
 ## Citation
 
 ```bibtex
-@article{kazfactcheck2026,
-  title   = {KazFactCheck: Benchmarking Evidence-Based Claim Verification in Kazakh and Russian Beyond Style and Source Shortcuts},
-  author  = {Nekessova, Anargul and Lamasheva, Zhanar and Sambetbayeva, Madina and Nazymkhan, Aksaule and Mamatayeva, Dilnoza and Sidorova, Elena and Biibosunov, Bolotbek and Sabdenov, Aidos},
+@article{dalel2026,
+  title   = {DÄLEL: Passage-Level Claim Verification with Testable Explanations for Bilingual Fact-Checking in Kazakhstan},
+  author  = {Nekessova, Anargul and Sidorova, Elena and Lamasheva, Zhanar and Sambetbayeva, Madina and Nazymkhan, Aksaule and Imanbekova, Ulzhan},
   journal = {Big Data and Cognitive Computing},
   year    = {2026},
   note    = {submitted}
